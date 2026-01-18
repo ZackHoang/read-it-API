@@ -1,0 +1,135 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  username  String
+  password  String?
+  profile   Profile?
+  posts     Post[]
+  follower  Follow[] @relation("following")
+  following Follow[] @relation("follower")
+  member    Member[]
+
+  @@map("users")
+}
+
+model Follow {
+  follower    User         @relation("follower", fields: [followerId], references: [id])
+  followerId  String
+  following   User         @relation("following", fields: [followingId], references: [id])
+  followingId String
+  status      FollowStatus @default(CONFIRM)
+
+  @@id([followerId, followingId])
+  @@map("follows")
+}
+
+model Profile {
+  id      String  @id @default(uuid())
+  bio     String? @db.VarChar(200)
+  photo   String
+  user    User    @relation(fields: [userId], references: [id])
+  userId  String  @unique
+  privacy Privacy @default(PUBLIC)
+
+  @@map("profiles")
+}
+
+model Post {
+  id       String  @id @default(uuid())
+  title    String
+  content  String? @db.VarChar(10000)
+  votes    Int
+  author   User    @relation(fields: [authorId], references: [id])
+  authorId String
+  images   Image[]
+  group    Group?  @relation(fields: [groupId], references: [id])
+  groupId  String?
+
+  @@map("posts")
+}
+
+model Group {
+  id       String       @id @default(uuid())
+  name     String
+  bio      String
+  photo    String
+  category Categories[]
+  members  Member[]
+  posts    Post[]
+
+  @@map("groups")
+}
+
+model Categories {
+  id    String  @id @default(uuid())
+  name  String  @unique
+  group Group[]
+}
+
+model Member {
+  user     User      @relation(fields: [userId], references: [id])
+  userId   String
+  group    Group     @relation(fields: [groupId], references: [id])
+  groupId  String
+  role     Role
+  banLists BanList[]
+
+  @@id([userId, groupId])
+  @@map("members")
+}
+
+model BanList {
+  user    Member @relation(fields: [userId, groupId], references: [userId, groupId])
+  userId  String
+  groupId String
+  reason  String @db.VarChar(1000)
+
+  @@id([userId, groupId])
+  @@map("ban_list")
+}
+
+model Image {
+  id     String  @id @default(uuid())
+  link   String
+  post   Post?   @relation(fields: [postId], references: [id])
+  postId String?
+
+  @@map("images")
+}
+
+model Session {
+  id        String   @id
+  sid       String   @unique
+  data      String
+  expiresAt DateTime
+}
+
+enum Privacy {
+  PUBLIC
+  PRIVATE
+}
+
+enum FollowStatus {
+  PENDING
+  CONFIRM
+}
+
+enum Role {
+  MEMBER
+  MODERATOR
+}
