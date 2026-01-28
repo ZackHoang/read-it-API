@@ -1,5 +1,5 @@
 const { PrismaSessionStore } = require('@quixo3/prisma-session-store');
-const envConfig = require('./env');
+const envConfig = require('./env.config');
 const prisma = require('../prisma/prisma');
 
 const REMOVE_EXPIRED_SESSION_INTERVAL_MS = 60 * 1000;
@@ -13,10 +13,12 @@ module.exports = {
     sameSite: false,
     httpOnly: envConfig.nodeEnv === 'development' ? false : true,
   },
-  name: 'chatify',
+  name: 'read-it',
   store: new PrismaSessionStore(prisma, {
     checkPeriod:
-      process.env.NODE_ENV === 'test' ? 0 : REMOVE_EXPIRED_SESSION_INTERVAL_MS, //ms
+      envConfig.nodeEnv === 'development'
+        ? REMOVE_EXPIRED_SESSION_INTERVAL_MS
+        : 0, //ms
     dbRecordIdIsSessionId: true,
     dbRecordIdFunction: undefined,
   }),

@@ -4,6 +4,7 @@ class ErrorResponse extends Error {
     message = 'Oops! Something went wrong! Try again later.'
   ) {
     super(message);
+    this.status = 'error';
     this.statusCode = statusCode;
     this.message = message;
   }

@@ -1,6 +1,6 @@
 class SucessResponse {
   constructor(data) {
-    this.status = 'sucess';
+    this.status = 'success';
     this.data = data;
   }
 }

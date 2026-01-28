@@ -1,4 +1,4 @@
-const envConfig = require('./env');
+const envConfig = require('./env.config');
 
 module.exports = {
   origin: envConfig.nodeEnv === 'development' ? '*' : envConfig.origin,

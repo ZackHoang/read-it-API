@@ -1,4 +1,4 @@
-const env = require('../config/env.js');
+const env = require('../config/env.config.js');
 const { PrismaPg } = require('@prisma/adapter-pg');
 const { PrismaClient } = require('../generated/prisma/client.js');
 

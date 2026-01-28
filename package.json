@@ -4,8 +4,9 @@
   "description": "A Reddit clone, the REST API",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "NODE_ENV=development node server.js"
+    "test": "NODE_ENV=test jest",
+    "dev": "NODE_ENV=development node server.js",
+    "debug": "NODE_ENV=development node --inspect server.js"
   },
   "repository": {
     "type": "git",
@@ -32,6 +33,7 @@
     "@prisma/adapter-pg": "^7.2.0",
     "@prisma/client": "^7.2.0",
     "@quixo3/prisma-session-store": "^3.1.19",
+    "bcryptjs": "^3.0.3",
     "cors": "^2.8.5",
     "dotenv": "^17.2.3",
     "express": "^5.2.1",
