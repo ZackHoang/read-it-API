@@ -9,6 +9,7 @@ const logger = require('./middlewares/logger.middleware');
 const errorHandler = require('./middlewares/error.middleware');
 const signInRoute = require('./routes/sign-in.route');
 const ErrorResponse = require('./utils/error-response');
+const authRouter = require('./routes/auth.route');
 
 app.use(cors(corsConfig));
 app.use(session(sessionConfig));
@@ -16,6 +17,7 @@ app.use(passport.session());
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use('/sign-in', signInRoute);
+app.use('/auth', authRouter);
 app.use('/{*splat}', (req, res, next) => {
   throw new ErrorResponse(404, 'Not Found');
 });
