@@ -5,7 +5,6 @@ const {
   serialize,
   deserialize,
 } = require('../services/auth-strategies/local.auth');
-const ErrorResponse = require('../utils/error-response');
 const errorResponse = require('../utils/error-response');
 
 const authLocal = (req, res, next) => {

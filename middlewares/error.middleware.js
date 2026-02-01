@@ -5,7 +5,7 @@ const errorHandler = (err, req, res, next) => {
     err.statusCode = 409;
     err.message = 'email is taken';
   }
-  res.status(err.statusCode || 500).json({
+  return res.status(err.statusCode || 500).json({
     status: 'error',
     message: err.message || 'Oops! Something went wrong! Try again later!',
   });

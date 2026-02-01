@@ -16,9 +16,7 @@ module.exports = {
   name: 'read-it',
   store: new PrismaSessionStore(prisma, {
     checkPeriod:
-      envConfig.nodeEnv === 'development'
-        ? REMOVE_EXPIRED_SESSION_INTERVAL_MS
-        : 0, //ms
+      envConfig.nodeEnv === 'test' ? 0 : REMOVE_EXPIRED_SESSION_INTERVAL_MS, //ms
     dbRecordIdIsSessionId: true,
     dbRecordIdFunction: undefined,
   }),
