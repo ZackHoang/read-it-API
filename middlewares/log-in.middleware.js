@@ -28,6 +28,7 @@ passport.use(
             message: 'Incorrect username and/or password',
           });
         }
+        return done(null, user);
       } catch (e) {
         return done(e);
       }
@@ -58,10 +59,7 @@ const logIn = (req, res, next) => {
     if (!user) {
       return res.status(400).json(new FailResponse(info));
     }
-    req.login(user, (err) => {
-      if (err) {
-        throw err;
-      }
+    req.login(user, () => {
       return res.json(new SucessResponse(null));
     });
   })(req, res, next);
