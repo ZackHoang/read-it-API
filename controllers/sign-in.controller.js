@@ -1,4 +1,4 @@
-const addUser = require('../middlewares/add-user.middleware');
+const addUser = require('../middlewares/sign-in.middleware');
 const validationErrors = require('../middlewares/validation-errors.middleware');
 const newUserValidator = require('../services/validator/entities/new-user.validator');
 

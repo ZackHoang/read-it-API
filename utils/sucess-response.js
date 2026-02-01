@@ -1,8 +1,8 @@
-class SucessResponse {
-  constructor(data) {
-    this.status = 'success';
-    this.data = data;
-  }
+function sucessResponse(data) {
+  return {
+    status: 'success',
+    data: data,
+  };
 }
 
-module.exports = SucessResponse;
+module.exports = sucessResponse;

@@ -4,7 +4,7 @@
   "description": "A Reddit clone, the REST API",
   "main": "index.js",
   "scripts": {
-    "test": "NODE_ENV=test jest",
+    "test": "NODE_ENV=test jest --verbose --detectOpenHandles",
     "dev": "NODE_ENV=development node server.js",
     "debug": "NODE_ENV=development node --inspect server.js"
   },

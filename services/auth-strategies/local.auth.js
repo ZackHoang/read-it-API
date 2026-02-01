@@ -1,11 +1,9 @@
 const passport = require('passport');
-const FailResponse = require('../utils/fail-response');
-const SucessResponse = require('../utils/sucess-response');
 const bcrypt = require('bcryptjs');
-const prisma = require('../prisma/prisma');
+const prisma = require('../../prisma/prisma');
 const LocalStrategy = require('passport-local').Strategy;
 
-passport.use(
+const localStrategy = passport.use(
   'local',
   new LocalStrategy(
     { usernameField: 'email' },
@@ -36,11 +34,11 @@ passport.use(
   )
 );
 
-passport.serializeUser((user, done) => {
+const serialize = passport.serializeUser((user, done) => {
   done(null, user.id);
 });
 
-passport.deserializeUser(async (id, done) => {
+const deserialize = passport.deserializeUser(async (id, done) => {
   try {
     const user = await prisma.user.findUnique({
       where: {
@@ -53,16 +51,4 @@ passport.deserializeUser(async (id, done) => {
   }
 });
 
-const logIn = (req, res, next) => {
-  passport.authenticate('local', (err, user, info) => {
-    if (err) return next(err);
-    if (!user) {
-      return res.status(400).json(new FailResponse(info));
-    }
-    req.login(user, () => {
-      return res.json(new SucessResponse(null));
-    });
-  })(req, res, next);
-};
-
-module.exports = logIn;
+module.exports = { localStrategy, serialize, deserialize };

@@ -1,8 +1,6 @@
 const prisma = require('../prisma/prisma');
 const bcrypt = require('bcryptjs');
-const SucessResponse = require('../utils/sucess-response');
-const ErrorResponse = require('../utils/error-response');
-const { Prisma } = require('../generated/prisma');
+const sucessResponse = require('../utils/sucess-response');
 
 const addUser = async (req, res) => {
   await prisma.user.create({
@@ -12,7 +10,7 @@ const addUser = async (req, res) => {
       password: await bcrypt.hash(req.validatedFields.password, 10),
     },
   });
-  res.json(new SucessResponse(null));
+  res.json(sucessResponse(null));
 };
 
 module.exports = addUser;

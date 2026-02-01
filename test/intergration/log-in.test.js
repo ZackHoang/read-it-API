@@ -1,0 +1,17 @@
+const { describe, test, expect } = require('@jest/globals');
+const request = require('supertest');
+const app = require('../../app');
+const errorResponse = require('../../utils/error-response');
+
+describe('POST', () => {
+  test('unsucessful log in shows message of either wrong username and/or password', async () => {
+    const response = await request(app).post('/auth/local').send({
+      email: 'johndoe@mail',
+      password: 'Abc123',
+    });
+    expect(response.status).toBe(400);
+    expect(response.body).toStrictEqual(
+      errorResponse('Incorrect username and/or password')
+    );
+  });
+});

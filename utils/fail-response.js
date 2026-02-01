@@ -1,8 +1,8 @@
-class FailResponse {
-  constructor(data) {
-    this.status = 'fail';
-    this.data = data;
-  }
+function failResponse(data) {
+  return {
+    status: 'fail',
+    data: data,
+  };
 }
 
-module.exports = FailResponse;
+module.exports = failResponse;
