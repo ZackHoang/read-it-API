@@ -1,6 +1,6 @@
 const { validationResult, matchedData } = require('express-validator');
-const extractErrors = require('../utils/extract-validation-errors');
-const failResponse = require('../utils/fail-response');
+const extractErrors = require('../../utils/extract-validation-errors');
+const failResponse = require('../../utils/fail-response');
 
 const validationErrors = (req, res, next) => {
   const errors = validationResult(req);

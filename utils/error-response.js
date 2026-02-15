@@ -1,5 +1,6 @@
-function errorResponse(message) {
+function errorResponse(statusCode, message) {
   return {
+    statusCode: statusCode,
     status: 'error',
     message: message,
   };

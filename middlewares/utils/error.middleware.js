@@ -1,4 +1,4 @@
-const { Prisma } = require('../generated/prisma');
+const { Prisma } = require('../../generated/prisma');
 
 const errorHandler = (err, req, res, next) => {
   if (err instanceof Prisma.PrismaClientKnownRequestError) {

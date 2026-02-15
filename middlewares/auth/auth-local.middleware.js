@@ -1,11 +1,11 @@
 const passport = require('passport');
-const SucessResponse = require('../utils/sucess-response');
+const SucessResponse = require('../../utils/sucess-response');
 const {
   localStrategy,
   serialize,
   deserialize,
-} = require('../services/auth-strategies/local.auth');
-const errorResponse = require('../utils/error-response');
+} = require('../../services/auth-strategies/local.auth');
+const errorResponse = require('../../utils/error-response');
 
 const authLocal = (req, res, next) => {
   passport.authenticate('local', (err, user, info) => {

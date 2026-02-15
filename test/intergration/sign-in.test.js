@@ -60,4 +60,5 @@ describe('POST', () => {
 
 afterAll(async () => {
   await prisma.user.deleteMany({});
+  await prisma.$disconnect();
 });

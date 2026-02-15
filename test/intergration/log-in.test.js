@@ -1,7 +1,8 @@
-const { describe, test, expect } = require('@jest/globals');
+const { describe, test, expect, afterAll } = require('@jest/globals');
 const request = require('supertest');
 const app = require('../../app');
 const errorResponse = require('../../utils/error-response');
+const prisma = require('../../prisma/prisma');
 
 describe('POST', () => {
   test('unsucessful log in shows message of either wrong username and/or password', async () => {
@@ -14,4 +15,8 @@ describe('POST', () => {
       errorResponse('Incorrect username and/or password')
     );
   });
+});
+
+afterAll(async () => {
+  await prisma.$disconnect();
 });
