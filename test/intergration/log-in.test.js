@@ -2,6 +2,7 @@ const { describe, test, expect, afterAll } = require('@jest/globals');
 const request = require('supertest');
 const app = require('../../app');
 const errorResponse = require('../../utils/error-response');
+const sucessResponse = require('../../utils/sucess-response');
 const prisma = require('../../prisma/prisma');
 
 describe('POST', () => {
@@ -12,8 +13,17 @@ describe('POST', () => {
     });
     expect(response.status).toBe(400);
     expect(response.body).toStrictEqual(
-      errorResponse('Incorrect username and/or password')
+      errorResponse(400, 'Incorrect username and/or password')
     );
+  });
+
+  test('sucessfully log in', async () => {
+    const response = await request(app).post('/auth/local').send({
+      email: 'johndoe@mail.com',
+      password: 'Abc12345!',
+    });
+    expect(response.status).toBe(200);
+    expect(response.body).toStrictEqual(sucessResponse(null));
   });
 });
 

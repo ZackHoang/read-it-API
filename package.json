@@ -4,7 +4,7 @@
   "description": "A Reddit clone, the REST API",
   "main": "index.js",
   "scripts": {
-    "test": "NODE_ENV=test jest --verbose",
+    "test": "NODE_ENV=test jest --detectOpenHandles",
     "dev": "NODE_ENV=development node server.js",
     "debug": "NODE_ENV=development node --inspect server.js"
   },
@@ -22,6 +22,7 @@
   "homepage": "https://github.com/ZackHoang/read-it-API#readme",
   "devDependencies": {
     "@eslint/js": "^9.39.2",
+    "@faker-js/faker": "^10.3.0",
     "eslint": "^9.39.2",
     "globals": "^17.0.0",
     "jest": "^30.2.0",

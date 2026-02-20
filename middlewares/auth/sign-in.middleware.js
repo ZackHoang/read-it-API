@@ -1,7 +1,6 @@
 const prisma = require('../../prisma/prisma');
 const bcrypt = require('bcryptjs');
 const sucessResponse = require('../../utils/sucess-response');
-const genereateAvatarURI = require('../../services/avatar');
 
 const addUser = async (req, res) => {
   await prisma.user.create({
@@ -11,7 +10,7 @@ const addUser = async (req, res) => {
       password: await bcrypt.hash(req.validatedFields.password, 10),
       profile: {
         create: {
-          photo: genereateAvatarURI(req.validatedFields.username),
+          photo: `https://api.dicebear.com/9.x/thumbs/svg?seed=${req.validatedFields.username}`,
         },
       },
     },

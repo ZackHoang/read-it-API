@@ -1,20 +1,20 @@
 const passport = require('passport');
-const SucessResponse = require('../../utils/sucess-response');
 const {
   localStrategy,
   serialize,
   deserialize,
 } = require('../../services/auth-strategies/local.auth');
 const errorResponse = require('../../utils/error-response');
+const sucessResponse = require('../../utils/sucess-response');
 
 const authLocal = (req, res, next) => {
   passport.authenticate('local', (err, user, info) => {
     if (err) return next(err);
     if (!user) {
-      return res.status(400).json(errorResponse(info.message));
+      return res.status(400).json(errorResponse(400, info.message));
     }
     req.login(user, () => {
-      return res.json(new SucessResponse(null));
+      return res.json(sucessResponse(null));
     });
   })(req, res, next);
 };
