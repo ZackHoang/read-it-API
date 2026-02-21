@@ -3,6 +3,10 @@ const profileRouter = Router();
 const profileController = require('../controllers/profile.controller');
 
 profileRouter.get('/', profileController.getProfile);
-profileRouter.get('/', profileController.getFollowers);
+profileRouter.get('/followers', profileController.getFollowers);
+profileRouter.get('/followings', profileController.getFollowing);
+profileRouter.post('/followings', profileController.followUser);
+profileRouter.delete('/followers', profileController.removeFollower);
+profileRouter.delete('/followings', profileController.removeFollowing);
 
 module.exports = profileRouter;

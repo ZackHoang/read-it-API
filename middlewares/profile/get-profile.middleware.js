@@ -8,6 +8,7 @@ const getProfile = async (req, res, next) => {
     },
     omit: {
       userId: true,
+      id: true,
     },
   });
   res.json(sucessResponse(profile));

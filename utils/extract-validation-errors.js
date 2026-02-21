@@ -7,7 +7,9 @@ const extractErrors = (arr) => {
     }
     errors[field.path] = field.msg;
   }
-  errors.password = passwordErrors;
+  if (passwordErrors.length > 0) {
+    errors.password = passwordErrors;
+  }
   return errors;
 };
 

@@ -5,7 +5,7 @@ const failResponse = require('../../utils/fail-response');
 const sucessResponse = require('../../utils/sucess-response');
 const prisma = require('../../prisma/prisma');
 
-describe('POST', () => {
+describe('POST /sign-in', () => {
   test('does not accept any empty field', async () => {
     const response = await request(app).post('/sign-in').send({
       email: ' ',
@@ -38,6 +38,20 @@ describe('POST', () => {
     });
     expect(response.status).toBe(200);
     expect(response.body).toStrictEqual(sucessResponse(null));
+  });
+
+  test('e-mail must be unique', async () => {
+    const response = await request(app).post('/sign-in').send({
+      email: 'markdoe@mail.com',
+      username: 'MarkDoe',
+      password: 'Abc12345!',
+      confirm_password: 'Abc12345!',
+    });
+    expect(response.status).toBe(409);
+    expect(response.body).toStrictEqual({
+      status: 'error',
+      message: 'E-mail is taken',
+    });
   });
 });
 

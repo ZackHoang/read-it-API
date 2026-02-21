@@ -5,7 +5,7 @@ const errorResponse = require('../../utils/error-response');
 const sucessResponse = require('../../utils/sucess-response');
 const prisma = require('../../prisma/prisma');
 
-describe('POST', () => {
+describe('POST /auth/local', () => {
   test('unsucessful log in shows message of either wrong username and/or password', async () => {
     const response = await request(app).post('/auth/local').send({
       email: 'johndoe@mail',
