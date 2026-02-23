@@ -10,7 +10,18 @@ const getProfile = async (req, res, next) => {
       userId: true,
       id: true,
     },
+    include: {
+      user: {
+        omit: {
+          id: true,
+          password: true,
+        },
+      },
+    },
   });
+  profile.username = profile.user.username;
+  profile.email = profile.user.email;
+  delete profile.user;
   res.json(sucessResponse(profile));
 };
 

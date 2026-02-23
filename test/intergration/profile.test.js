@@ -46,9 +46,35 @@ describe('GET /profile', () => {
     expect(response.body).toStrictEqual(
       sucessResponse({
         bio: null,
+        email: johnDoe.email,
         photo: 'https://api.dicebear.com/9.x/thumbs/svg?seed=JohnDoe',
+        username: johnDoe.username,
       })
     );
+  });
+});
+
+describe('PUT /profile/bio', () => {
+  test('user\s bio must not be empty', async () => {
+    const response = await agent.put('/profile/bio').send({
+      bio: '',
+    });
+    expect(response.status).toBe(400);
+    expect(response.body).toStrictEqual(
+      failResponse({
+        bio: 'Bio cannot be empty',
+      })
+    );
+  });
+  test('successfully add bio', async () => {
+    const response = await agent.put('/profile/bio').send({
+      bio: 'I wanna be the very best',
+    });
+    expect(response.status).toBe(200);
+    expect(response.body).toStrictEqual(sucessResponse(null));
+    const bioResult = await agent.get('/profile');
+    expect(bioResult.status).toBe(200);
+    expect(bioResult.body.data.bio).toBe('I wanna be the very best');
   });
 });
 
