@@ -9,6 +9,9 @@ const getFollowing = require('../middlewares/profile/get-following.middleware');
 const validateUserID = require('../services/validator/fields/user-id.validator');
 const validateBio = require('../services/validator/fields/bio.validator');
 const updateBio = require('../middlewares/profile/update-bio.middleware');
+const postValidator = require('../services/validator/entities/post.validator');
+const addPost = require('../middlewares/profile/add-post.middleware');
+const getPosts = require('../middlewares/profile/get-posts.middleware');
 
 module.exports = {
   getProfile: [isAuthenticated, getProfile],
@@ -28,4 +31,6 @@ module.exports = {
     removeFollowing,
   ],
   updateBio: [isAuthenticated, validateBio, validationErrors, updateBio],
+  addPost: [isAuthenticated, postValidator, validationErrors, addPost],
+  getPost: [isAuthenticated, getPosts],
 };

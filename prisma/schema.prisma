@@ -50,7 +50,7 @@ model Profile {
 
 model Post {
   id       String     @id @default(uuid())
-  title    String
+  title    String     @db.VarChar(300)
   content  String?    @db.VarChar(10000)
   votes    Int        @default(0)
   comment  Comment[]

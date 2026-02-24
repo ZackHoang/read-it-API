@@ -31,8 +31,6 @@
     "supertest": "^7.2.2"
   },
   "dependencies": {
-    "@dicebear/core": "^9.3.1",
-    "@dicebear/thumbs": "^9.3.1",
     "@prisma/adapter-pg": "^7.2.0",
     "@prisma/client": "^7.2.0",
     "@quixo3/prisma-session-store": "^3.1.19",
