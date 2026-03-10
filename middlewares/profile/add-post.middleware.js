@@ -9,9 +9,6 @@ const addPost = async (req, res, next) => {
       content: req.validatedFields.content,
       status: req.validatedFields.status,
     },
-    omit: {
-      authorId: true,
-    },
   });
   res.json(sucessResponse(null));
 };

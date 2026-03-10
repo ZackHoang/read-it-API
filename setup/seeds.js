@@ -2,6 +2,7 @@ const prisma = require('../prisma/prisma');
 const bcrypt = require('bcryptjs');
 
 async function seed() {
+  console.log('seeding...');
   await prisma.user.create({
     data: {
       username: 'JohnDoe',
@@ -15,6 +16,7 @@ async function seed() {
     },
   });
   await prisma.$disconnect();
+  console.log('seed finished');
 }
 
 module.exports = seed;

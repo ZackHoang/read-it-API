@@ -11,6 +11,7 @@ const authRouter = require('./routes/auth.route');
 const errorResponse = require('./utils/error-response');
 const profileRouter = require('./routes/profile.route');
 const logOutRouter = require('./routes/log-out.route');
+const groupsRouter = require('./routes/groups.route');
 
 app.use(cors(corsConfig));
 app.use(session(sessionConfig));
@@ -20,6 +21,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use('/sign-in', signInRoute);
 app.use('/auth', authRouter);
 app.use('/profile', profileRouter);
+app.use('/groups', groupsRouter);
 app.use('/log-out', logOutRouter);
 app.use('/{*splat}', (req, res, next) => {
   throw errorResponse(404, 'Not found');
